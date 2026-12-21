@@ -37,6 +37,16 @@ test("workbench licence: NOTICE lists the bundled dependencies", () => {
   }
   assert.ok(notice.includes("AGPL-3.0-or-later"), "NOTICE must state the workbench licence");
   assert.ok(notice.includes("MIT"), "NOTICE must state the MIT dependencies");
+
+  // The disclosed versions must be the ones that get bundled.
+  const pinned = require("../package.json").dependencies;
+  const disclosed = new Map(
+    [...notice.matchAll(/^  (\S+)\s+(\d+\.\d+\.\d+)\s/gm)].map((m) => [m[1], m[2]])
+  );
+  for (const pkg of ["@strudel/core", "@strudel/mini", "@strudel/transpiler", "codemirror",
+    "acorn", "escodegen", "estree-walker"]) {
+    assert.equal(disclosed.get(pkg), pinned[pkg], `NOTICE version of ${pkg} must match package.json`);
+  }
 });
 
 test("workbench licence: every shipped source carries an AGPL SPDX header", () => {
@@ -97,7 +107,8 @@ test("GET /workbench/source.json names the licence, repository and dependencies"
   }
 
   const strudel = body.dependencies.find((d) => d.name === "@strudel/core");
-  assert.equal(strudel.version, "1.2.6");
+  assert.match(strudel.version, /^\d+\.\d+\.\d+$/, "Strudel must be pinned exactly");
+  assert.equal(strudel.version, require("../package.json").dependencies["@strudel/core"]);
   assert.equal(strudel.license, "AGPL-3.0-or-later");
 });
 

@@ -5,6 +5,11 @@ Record of modifications to workbench sources and to bundled dependency source.
 AGPL-3.0-or-later requires that changes be recorded with dates when covered work is
 conveyed. Bundled dependency source is currently **unmodified**.
 
+## 2026-12-21
+
+- Updated bundled dependencies, still unmodified: `@strudel/core`, `@strudel/mini` and
+  `@strudel/transpiler` 1.2.6 to 1.3.0; `acorn` 8.19.0 to 8.19.2.
+
 ## 2026-10-23
 
 - Initial workbench subtree created (AGPL-3.0-or-later).
