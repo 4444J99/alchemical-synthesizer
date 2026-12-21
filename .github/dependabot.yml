@@ -7,6 +7,11 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 3
+    ignore:
+      # Held at 1.2.6: with 1.3.0 the workbench browser acceptance never sees a
+      # scheduled note reach the engine (#133). Lift when that is fixed.
+      - dependency-name: "@strudel/*"
+        versions: [">1.2.6"]
     groups:
       npm-deps:
         patterns: ["*"]
