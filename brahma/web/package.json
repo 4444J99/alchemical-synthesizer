@@ -41,7 +41,7 @@
     "estree-walker": "3.0.3",
     "express": "^5.3.0",
     "osc": "^2.4.4",
-    "ws": "^8.23.3"
+    "ws": "^8.23.4"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
