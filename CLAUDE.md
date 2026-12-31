@@ -404,9 +404,10 @@ While SuperCollider and Node.js are running:
 - **FSAP State Machine**: Strict ordering enforced; invalid transitions return warnings and reset state to \IDLE
 
 <!-- ORGANVM:AUTO:START -->
-Generated system context (organ, edges, directives, density) is in `docs/organvm-context.md`.
-Read it when you need it. It is a dated snapshot, refreshed only when `organvm context sync --write` is run.
-If `.conductor/active-handoff.md` exists, read it before doing any work. *Last synced: 2026-10-24T14:40:54Z*
+If `.conductor/active-handoff.md` exists, read it before any work.
+Generated system context is in `docs/organvm-context.md`. Read it when you need it.
+If it has a Session Review Protocol, follow that before ending a session that changed files.
+It is refreshed by `organvm context sync --write`. *Last synced: 2026-10-24T14:40:54Z*
 <!-- ORGANVM:AUTO:END -->
 
 
