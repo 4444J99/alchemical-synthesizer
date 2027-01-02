@@ -1,0 +1,7 @@
+# Orca workspace configuration for the Alchemical Synthesizer.
+#
+# scripts.setup runs once in every new Orca workspace, on the machine that hosts it.
+# The work lives in scripts/orca/setup.sh so it can be run and tested by hand.
+scripts:
+  setup: |
+    bash scripts/orca/setup.sh
